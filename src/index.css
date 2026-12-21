@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, Cambria, serif;
+  --font-script: "Great Vibes", cursive;
+  --font-arabic: "Amiri", "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-ivory: #FAF7F0;
+  --color-warm-white: #FFFDF8;
+  --color-linen: #F2ECE0;
+  --color-olive-deep: #2A3324;
+  --color-olive-rich: #3A4532;
+  --color-olive-muted: #5E6D50;
+  --color-olive-sage: #8A9679;
+  --color-gold: #B6955A;
+  --color-gold-light: #D7C298;
+  --color-ink: #262A22;
+  --color-ink-muted: #5A5F53;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FFFFFF;
+    color: #262A22;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #FFFFFF;
+  }
+}
+
+/* Subtle luxury paper grain overlay */
+.paper-grain {
+  background-image: radial-gradient(rgba(94, 109, 80, 0.045) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FAF7F0;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(138, 150, 121, 0.45);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(94, 109, 80, 0.7);
+}

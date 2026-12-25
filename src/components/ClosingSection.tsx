@@ -102,7 +102,7 @@ export function ClosingSection({ onReplay }: { onReplay?: () => void }) {
             jpg={photo.jpg}
             alt={photo.alt}
             className="h-full w-full"
-            imgClassName="h-full w-full object-cover object-[50%_78%]"
+            imgClassName="h-full w-full object-cover object-[50%_74%]"
           />
         </div>
         {/* Soft ivory side feathers so ocean/sand edges dissolve gracefully */}

@@ -64,7 +64,7 @@ export function HeroSection({ isReady }: HeroSectionProps) {
           style={{ y: photoY }}
           className="order-1 flex flex-col items-center md:order-2 md:col-span-6 md:items-end"
         >
-          <div className="relative w-full max-w-[265px] sm:max-w-[330px] md:max-w-[400px] lg:max-w-[440px]">
+          <div className="relative w-full max-w-[min(100%,265px)] sm:max-w-[330px] md:max-w-[360px] lg:max-w-[min(440px,48svh)]">
             {/* Arch apex finial crown */}
             <div className="mb-1 flex justify-center">
               <ArchFinial

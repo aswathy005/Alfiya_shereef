@@ -27,7 +27,7 @@ function PhotoCard({
 }) {
   const frameClass = arch ? 'arch-clip' : 'rounded-[12px]';
   const aspectClass = wide
-    ? 'aspect-[3/2] md:h-full md:aspect-auto'
+    ? 'aspect-[3/2] lg:h-full lg:aspect-auto'
     : 'aspect-[2/3]';
 
   return (
@@ -41,7 +41,7 @@ function PhotoCard({
         delay: Math.min(index * 0.04, 0.24),
         ease: [0.22, 1, 0.36, 1],
       }}
-      className={`group relative flex flex-col ${
+      className={`group relative flex min-w-0 flex-col ${
         wide ? 'col-span-2 h-full' : 'col-span-1'
       }`}
     >
@@ -49,18 +49,18 @@ function PhotoCard({
         type="button"
         onClick={onSelect}
         aria-label={`Open photograph ${photo.caption}: ${photo.label}`}
-        className={`relative flex w-full flex-1 cursor-pointer flex-col text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C5A467] ${
+        className={`relative flex w-full min-w-0 flex-1 cursor-pointer flex-col text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C5A467] ${
           wide ? 'h-full' : ''
         }`}
       >
         <div
           className={`relative w-full overflow-hidden border border-[#C5A467]/38 bg-[#FFFDF9] p-1.5 shadow-[0_16px_42px_rgba(19,32,24,0.08)] transition-all duration-500 group-hover:border-[#C5A467]/85 group-hover:shadow-[0_22px_54px_rgba(19,32,24,0.14)] sm:p-2.5 ${frameClass} ${
-            wide ? 'flex-1' : ''
+            wide ? 'flex flex-1 flex-col' : ''
           }`}
         >
           <div
             className={`relative w-full overflow-hidden bg-[#EDE4D3] ${frameClass} ${aspectClass} ${
-              wide ? 'min-h-[210px]' : ''
+              wide ? 'lg:flex-1' : ''
             }`}
           >
             <OptimizedImage

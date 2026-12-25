@@ -75,7 +75,7 @@ export const WEDDING_DATA = {
       place: 'Vanditharavalam, Palakkad',
       jpg: '/images/groom-arrival.jpg',
       alt: 'Shereef arriving in a black embroidered bandhgala holding a bouquet beside a black car',
-      objectPos: 'object-[55%_25%]',
+      objectPos: 'object-[65%_25%]',
     },
   },
   interlude: {
@@ -197,7 +197,7 @@ export const WEDDING_DATA = {
         chapter: 'pines',
         chapterTitle: 'In the Pines',
         orientation: 'landscape',
-        objectPos: 'object-[50%_38%]',
+        objectPos: 'object-[64%_32%]',
       },
       {
         id: 'bouquet-courtyard',

@@ -39,7 +39,7 @@ export function OptimizedImage({
         decoding={priority ? 'sync' : 'async'}
         fetchPriority={priority ? 'high' : 'auto'}
         onLoad={() => setLoaded(true)}
-        className={`transition-opacity duration-700 ease-out ${
+        className={`block transition-opacity duration-700 ease-out ${
           loaded ? 'opacity-100' : 'opacity-0'
         } ${imgClassName}`}
       />

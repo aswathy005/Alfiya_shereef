@@ -52,13 +52,13 @@ export function Lightbox({
           exit={{ opacity: 0 }}
           transition={{ duration: 0.28 }}
           onClick={onClose}
-          className="fixed inset-0 z-50 flex flex-col items-center justify-between bg-[#0B120E]/95 p-4 backdrop-blur-md sm:p-6"
+          className="fixed inset-0 z-50 flex h-[100dvh] flex-col items-center justify-between overflow-hidden bg-[#0B120E]/95 p-3 backdrop-blur-md sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-label="Couple Photo Gallery Lightbox"
         >
           {/* Top Bar */}
-          <div className="z-20 flex w-full max-w-5xl items-center justify-between">
+          <div className="z-20 flex w-full max-w-5xl shrink-0 items-center justify-between">
             <div className="font-display text-xs tracking-[0.26em] text-[#E2CE9F]">
               {String(currentIndex! + 1).padStart(2, '0')} /{' '}
               {String(photos.length).padStart(2, '0')}
@@ -75,7 +75,7 @@ export function Lightbox({
           </div>
 
           {/* Center Image Stage */}
-          <div className="relative flex w-full flex-1 items-center justify-center py-3">
+          <div className="relative flex min-h-0 w-full flex-1 items-center justify-center px-11 py-2 sm:px-16 sm:py-3">
             {/* Previous button */}
             <button
               type="button"
@@ -84,7 +84,7 @@ export function Lightbox({
                 onPrev();
               }}
               aria-label="Previous photograph"
-              className="absolute left-0 z-20 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#C5A467]/40 bg-[#132018]/78 text-[#FAF6EE] transition-colors hover:border-[#E2CE9F] hover:bg-[#1D3024] sm:left-4 sm:h-12 sm:w-12"
+              className="absolute left-0 z-20 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#C5A467]/40 bg-[#132018]/82 text-[#FAF6EE] transition-colors hover:border-[#E2CE9F] hover:bg-[#1D3024] sm:left-4 sm:h-12 sm:w-12"
             >
               <ChevronLeft className="h-5 w-5 stroke-[1.5]" />
             </button>
@@ -96,19 +96,19 @@ export function Lightbox({
               exit={{ opacity: 0, scale: 0.96 }}
               transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="flex max-h-[68vh] max-w-[82vw] flex-col items-center justify-center gap-2.5 sm:max-h-[70vh] sm:max-w-[78vw]"
+              className="flex min-h-0 max-h-full w-full max-w-4xl flex-col items-center justify-center gap-2.5"
             >
-              <picture className="block max-h-[63vh] overflow-hidden rounded-[6px] border border-[#C5A467]/35 shadow-[0_32px_90px_rgba(0,0,0,0.72)] sm:max-h-[65vh]">
+              <picture className="flex min-h-0 max-h-full max-w-full items-center justify-center">
                 {activePhoto.webp && (
                   <source srcSet={activePhoto.webp} type="image/webp" />
                 )}
                 <img
                   src={activePhoto.jpg}
                   alt={activePhoto.alt}
-                  className="max-h-[62vh] w-auto max-w-full object-contain sm:max-h-[64vh]"
+                  className="block max-h-[60dvh] w-auto max-w-full rounded-[6px] border border-[#C5A467]/35 object-contain shadow-[0_32px_90px_rgba(0,0,0,0.72)] sm:max-h-[66dvh]"
                 />
               </picture>
-              <div className="text-center">
+              <div className="shrink-0 text-center">
                 <p className="font-serif text-base italic tracking-[0.04em] text-[#FAF6EE]">
                   {activePhoto.label}
                 </p>
@@ -126,7 +126,7 @@ export function Lightbox({
                 onNext();
               }}
               aria-label="Next photograph"
-              className="absolute right-0 z-20 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#C5A467]/40 bg-[#132018]/78 text-[#FAF6EE] transition-colors hover:border-[#E2CE9F] hover:bg-[#1D3024] sm:right-4 sm:h-12 sm:w-12"
+              className="absolute right-0 z-20 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#C5A467]/40 bg-[#132018]/82 text-[#FAF6EE] transition-colors hover:border-[#E2CE9F] hover:bg-[#1D3024] sm:right-4 sm:h-12 sm:w-12"
             >
               <ChevronRight className="h-5 w-5 stroke-[1.5]" />
             </button>
@@ -136,7 +136,7 @@ export function Lightbox({
           {photos.length > 1 && onSelectIndex && (
             <div
               onClick={(e) => e.stopPropagation()}
-              className="z-20 flex max-w-full items-center gap-2 overflow-x-auto px-2 py-1.5"
+              className="z-20 flex max-w-full shrink-0 items-center gap-2 overflow-x-auto px-2 py-1.5"
             >
               {photos.map((photo, idx) => {
                 const selected = idx === currentIndex;
@@ -155,7 +155,11 @@ export function Lightbox({
                     <img
                       src={photo.jpg}
                       alt=""
-                      className="h-full w-full object-cover object-top"
+                      className={`block h-full w-full object-cover ${
+                        photo.orientation === 'landscape'
+                          ? photo.objectPos
+                          : 'object-top'
+                      }`}
                     />
                   </button>
                 );

@@ -12,17 +12,17 @@ export const NIKAH_GOOGLE_CALENDAR_URL =
     'Nikah at 11:00 AM (1448 Shaban 09) followed by Lunch at Paradise International Convention Centre, Koorikuzhi, Thrissur.'
   );
 
-// All-day event for Reception since no specific reception time is supplied.
+// 11:00 AM – 3:00 PM IST (UTC+05:30) = 05:30Z – 09:30Z on 18 January 2027.
 export const RECEPTION_GOOGLE_CALENDAR_URL =
   'https://calendar.google.com/calendar/render?action=TEMPLATE' +
   '&text=' +
   encodeURIComponent('Wedding Reception of Alfiya & Shereef') +
-  '&dates=20270118/20270119' +
+  '&dates=20270118T053000Z/20270118T093000Z' +
   '&location=' +
   encodeURIComponent('AS Auditorium, Vandithalavam, Palakkad') +
   '&details=' +
   encodeURIComponent(
-    'Wedding Reception of Alfiya & Shereef at AS Auditorium, Vandithalavam, Palakkad.'
+    'Wedding Reception of Alfiya & Shereef from 11:00 AM to 3:00 PM at AS Auditorium, Vandithalavam, Palakkad.'
   );
 
 export function downloadWeddingIcs() {
@@ -43,11 +43,11 @@ export function downloadWeddingIcs() {
     'BEGIN:VEVENT',
     'UID:alfiya-shereef-reception-2027@wedding',
     'DTSTAMP:20261225T000000Z',
-    'DTSTART;VALUE=DATE:20270118',
-    'DTEND;VALUE=DATE:20270119',
+    'DTSTART:20270118T053000Z',
+    'DTEND:20270118T093000Z',
     'SUMMARY:Wedding Reception of Alfiya & Shereef',
     'LOCATION:AS Auditorium, Vandithalavam, Palakkad',
-    'DESCRIPTION:Wedding Reception of Alfiya & Shereef at AS Auditorium, Vandithalavam, Palakkad.',
+    'DESCRIPTION:Wedding Reception of Alfiya & Shereef from 11:00 AM to 3:00 PM at AS Auditorium, Vandithalavam, Palakkad.',
     'END:VEVENT',
     'END:VCALENDAR',
   ].join('\r\n');

@@ -4,6 +4,7 @@ import {
   Calendar,
   CalendarPlus,
   Check,
+  Clock,
   Copy,
   MapPin,
   Navigation,
@@ -155,7 +156,6 @@ export function ReceptionSection({
               />
 
               <div className="relative z-10 flex flex-col items-center">
-                {/* Supplied Date Only — No Invented Time */}
                 <Calendar className="h-4 w-4 stroke-[1.5] text-[#E2CE9F]" />
                 <span className="mt-2 text-[10px] font-medium uppercase tracking-[0.28em] text-[#E2CE9F]/85">
                   Monday
@@ -167,7 +167,17 @@ export function ReceptionSection({
                   January 2027
                 </p>
 
-                <div className="my-7 h-[1px] w-24 bg-gradient-to-r from-transparent via-[#C5A467]/70 to-transparent" />
+                <div className="my-6 h-[1px] w-24 bg-gradient-to-r from-transparent via-[#C5A467]/70 to-transparent" />
+
+                <Clock className="h-4 w-4 stroke-[1.5] text-[#E2CE9F]" />
+                <span className="mt-2 text-[10px] font-medium uppercase tracking-[0.28em] text-[#C5A467]">
+                  Time
+                </span>
+                <p className="font-display mt-1.5 text-lg font-normal tracking-[0.12em] text-[#FAF6EE] sm:text-xl">
+                  {reception.time}
+                </p>
+
+                <div className="my-6 h-[1px] w-24 bg-gradient-to-r from-transparent via-[#C5A467]/70 to-transparent" />
 
                 {/* Venue */}
                 <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-full border border-[#C5A467]/50 bg-[#0E1712]/70 text-[#E2CE9F]">
@@ -223,7 +233,7 @@ export function ReceptionSection({
                   className="mt-5 inline-flex items-center gap-2 text-[10px] font-medium uppercase tracking-[0.22em] text-[#C5A467] transition-colors hover:text-[#E2CE9F]"
                 >
                   <CalendarPlus className="h-3.5 w-3.5 stroke-[1.6]" />
-                  <span>Add Reception Date to Google Calendar</span>
+                  <span>Add Reception to Google Calendar</span>
                 </a>
               </div>
             </div>

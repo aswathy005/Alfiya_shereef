@@ -11,12 +11,12 @@ import { NikahSection } from './components/NikahSection';
 import { StoryBannerSection } from './components/StoryBannerSection';
 import { ReceptionSection } from './components/ReceptionSection';
 import { GallerySection } from './components/GallerySection';
+import { RsvpSection } from './components/RsvpSection';
 import { ClosingSection } from './components/ClosingSection';
 import { MusicPlayer } from './components/MusicPlayer';
 
 const AUDIO_SRC = '/audio/invitation-song.m4a';
 const TARGET_VOLUME = 0.72;
-const MAX_PLAY_SECONDS = 40;
 const FADE_IN_SECONDS = 0.8;
 const FADE_OUT_SECONDS = 3.5;
 
@@ -27,8 +27,6 @@ export function App() {
   const [progress, setProgress] = useState(0);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const progressTimerRef = useRef<number | null>(null);
-  const elapsedRef = useRef(0);
-  const lastTickRef = useRef<number | null>(null);
   const wasPlayingBeforeHideRef = useRef(false);
 
   const stopTimer = useCallback(() => {
@@ -36,7 +34,6 @@ export function App() {
       window.clearInterval(progressTimerRef.current);
       progressTimerRef.current = null;
     }
-    lastTickRef.current = null;
   }, []);
 
   const finishPlayback = useCallback(() => {
@@ -47,7 +44,6 @@ export function App() {
       audio.currentTime = 0;
       audio.volume = TARGET_VOLUME;
     }
-    elapsedRef.current = MAX_PLAY_SECONDS;
     setIsPlaying(false);
     setIsFinished(true);
     setProgress(1);
@@ -55,40 +51,31 @@ export function App() {
 
   const startMonitor = useCallback(() => {
     stopTimer();
-    lastTickRef.current = performance.now();
     progressTimerRef.current = window.setInterval(() => {
       const audio = audioRef.current;
       if (!audio || audio.paused) return;
 
-      const now = performance.now();
-      const prev = lastTickRef.current ?? now;
-      lastTickRef.current = now;
-      elapsedRef.current = Math.min(
-        MAX_PLAY_SECONDS,
-        elapsedRef.current + (now - prev) / 1000
-      );
+      const t = audio.currentTime;
+      const duration =
+        Number.isFinite(audio.duration) && audio.duration > 0
+          ? audio.duration
+          : 0;
 
-      const t = elapsedRef.current;
-      setProgress(Math.min(1, t / MAX_PLAY_SECONDS));
+      if (duration > 0) {
+        setProgress(Math.min(1, t / duration));
+      }
 
-      // Smooth fade-in, gentle loop seam softening, and 3.5s fade-out ending at 40s
+      // Smooth fade-in and fade-out at the end of the song
       let vol = TARGET_VOLUME;
       if (t < FADE_IN_SECONDS) {
         vol = TARGET_VOLUME * Math.max(0.08, t / FADE_IN_SECONDS);
-      } else if (t >= MAX_PLAY_SECONDS - FADE_OUT_SECONDS) {
-        const remaining = Math.max(0, MAX_PLAY_SECONDS - t);
+      } else if (duration > FADE_OUT_SECONDS && t >= duration - FADE_OUT_SECONDS) {
+        const remaining = Math.max(0, duration - t);
         vol = TARGET_VOLUME * (remaining / FADE_OUT_SECONDS);
-      } else if (
-        Number.isFinite(audio.duration) &&
-        audio.duration > 1 &&
-        audio.currentTime > audio.duration - 0.35
-      ) {
-        const seamRem = Math.max(0, audio.duration - audio.currentTime);
-        vol = TARGET_VOLUME * Math.max(0.45, seamRem / 0.35);
       }
       audio.volume = vol;
 
-      if (t >= MAX_PLAY_SECONDS) {
+      if (duration > 0 && t >= duration) {
         finishPlayback();
       }
     }, 100);
@@ -102,7 +89,6 @@ export function App() {
       stopTimer();
       if (resetToStart) {
         audio.currentTime = 0;
-        elapsedRef.current = 0;
         setProgress(0);
         audio.volume = 0.08;
       }
@@ -200,7 +186,6 @@ export function App() {
       audioRef.current.pause();
       audioRef.current.currentTime = 0;
     }
-    elapsedRef.current = 0;
     setIsPlaying(false);
     setIsFinished(false);
     setProgress(0);
@@ -213,8 +198,8 @@ export function App() {
         <audio
           ref={audioRef}
           src={AUDIO_SRC}
-          loop
           preload="auto"
+          onEnded={finishPlayback}
           aria-hidden="true"
         />
 
@@ -234,6 +219,7 @@ export function App() {
           <StoryBannerSection />
           <ReceptionSection hideTopArch />
           <GallerySection />
+          <RsvpSection />
         </main>
 
         <ClosingSection onReplay={handleReplayInvitation} />

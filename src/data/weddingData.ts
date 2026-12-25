@@ -98,10 +98,11 @@ export const WEDDING_DATA = {
     mapsUrl: 'https://maps.app.goo.gl/jVUFNhLMCDyQB9ed8?g_st=iw',
   },
   reception: {
-    chapter: 'Chapter II · Evening Celebration',
+    chapter: 'Chapter II · Celebration',
     event: 'WEDDING RECEPTION',
     date: 'Monday, 18 January 2027',
     shortDate: '18 Jan',
+    time: '11:00 AM – 3:00 PM',
     venueName: 'AS Auditorium',
     venueLocation: 'Vandithalavam, Palakkad',
     shortCity: 'Palakkad',

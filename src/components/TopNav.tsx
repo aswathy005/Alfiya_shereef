@@ -2,10 +2,11 @@ import { useEffect, useState } from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
 
 const NAV_LINKS = [
-  { href: '#invitation', label: 'Invitation' },
+  { href: '#invitation', label: 'Card' },
   { href: '#nikah', label: 'Nikah' },
   { href: '#reception', label: 'Reception' },
   { href: '#gallery', label: 'Gallery' },
+  { href: '#wishes', label: 'Wishes' },
 ];
 
 export function TopNav({ visible }: { visible: boolean }) {
@@ -32,37 +33,37 @@ export function TopNav({ visible }: { visible: boolean }) {
     <motion.header
       initial={{ opacity: 0, y: -16 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.8, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.8, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
       className={`fixed top-0 right-0 left-0 z-40 transition-all duration-500 ${
         scrolled
-          ? 'border-b border-[#B6955A]/25 bg-[#FFFFFF]/92 py-3 shadow-[0_4px_24px_rgba(42,51,36,0.06)] backdrop-blur-md'
-          : 'bg-gradient-to-b from-[#FFFFFF]/90 via-[#FFFFFF]/55 to-transparent py-4'
+          ? 'border-b border-[#C5A467]/30 bg-[#FAF6EE]/92 py-3 shadow-[0_6px_26px_rgba(16,27,20,0.08)] backdrop-blur-md'
+          : 'bg-gradient-to-b from-[#FAF6EE]/92 via-[#FAF6EE]/55 to-transparent py-4'
       }`}
     >
-      {/* Subtle scroll reading progress line */}
+      {/* Antique gold scroll reading progress hairline */}
       <motion.div
         style={{ scaleX }}
         aria-hidden="true"
-        className="absolute right-0 bottom-0 left-0 h-[1.5px] origin-left bg-[#B6955A]"
+        className="absolute right-0 bottom-0 left-0 h-[1.5px] origin-left bg-gradient-to-r from-[#9E7C41] via-[#E2CE9F] to-[#C5A467]"
       />
 
       <nav
         aria-label="Wedding Invitation Sections"
-        className="mx-auto flex max-w-6xl items-center justify-between px-4 sm:px-8"
+        className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 sm:px-8"
       >
         <a
           href="#hero"
-          className="font-serif text-lg tracking-[0.12em] text-[#2A3324] transition-colors sm:text-xl"
+          className="font-display shrink-0 text-base tracking-[0.16em] text-[#132018] transition-colors hover:text-[#9E7C41] sm:text-lg"
         >
-          A <span className="font-script text-xl text-[#B6955A]">&amp;</span> S
+          A <span className="font-script text-xl tracking-normal text-[#B59252]">&amp;</span> S
         </a>
 
-        <ul className="flex items-center gap-4 sm:gap-7">
+        <ul className="flex items-center gap-2.5 sm:gap-7">
           {NAV_LINKS.map((link) => (
             <li key={link.href}>
               <a
                 href={link.href}
-                className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#474D41] transition-colors hover:text-[#2A3324] sm:text-xs"
+                className="text-[9.5px] font-medium uppercase tracking-[0.12em] text-[#435046] transition-colors hover:text-[#132018] sm:text-[11px] sm:tracking-[0.22em]"
               >
                 {link.label}
               </a>

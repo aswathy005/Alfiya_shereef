@@ -1,7 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 interface OptimizedImageProps {
-  webp: string;
+  webp?: string;
   jpg: string;
   alt: string;
   className?: string;
@@ -19,12 +19,20 @@ export function OptimizedImage({
   priority = false,
   onClick,
 }: OptimizedImageProps) {
+  const imgRef = useRef<HTMLImageElement | null>(null);
   const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    if (imgRef.current?.complete && imgRef.current.naturalWidth > 0) {
+      setLoaded(true);
+    }
+  }, [jpg, webp]);
 
   return (
     <picture className={`block overflow-hidden ${className}`} onClick={onClick}>
-      <source srcSet={webp} type="image/webp" />
+      {webp && <source srcSet={webp} type="image/webp" />}
       <img
+        ref={imgRef}
         src={jpg}
         alt={alt}
         loading={priority ? 'eager' : 'lazy'}

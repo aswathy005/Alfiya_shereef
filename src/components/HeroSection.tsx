@@ -1,9 +1,9 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, MapPin } from 'lucide-react';
 import { WEDDING_DATA } from '../data/weddingData';
 import { OptimizedImage } from './OptimizedImage';
-import { BotanicalCornerSprig } from './Botanicals';
+import { ArchFinial, GeometricRosette } from './IslamicMotifs';
 
 interface HeroSectionProps {
   isReady: boolean;
@@ -17,67 +17,94 @@ export function HeroSection({ isReady }: HeroSectionProps) {
   });
 
   const photoY = useTransform(scrollYProgress, [0, 1], ['0%', '8%']);
-  const textY = useTransform(scrollYProgress, [0, 1], ['0%', '14%']);
-  const textOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
+  const textY = useTransform(scrollYProgress, [0, 1], ['0%', '12%']);
+  const textOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0]);
 
-  const animStart = isReady ? 0.15 : 999;
+  const animStart = isReady ? 0.35 : 999;
 
   return (
     <section
       ref={heroRef}
       id="hero"
-      className="relative flex min-h-[100svh] w-full flex-col justify-center overflow-hidden bg-white px-5 pt-16 pb-14 sm:px-10 md:py-20"
+      className="silk-paper relative flex min-h-[100svh] w-full flex-col justify-center overflow-hidden px-5 pt-20 pb-14 sm:px-10 md:pt-24 md:pb-20"
     >
-      {/* Subtle delicate botanical corner sprigs on the white canvas */}
-      <BotanicalCornerSprig
-        className="pointer-events-none absolute top-14 right-2 h-24 w-24 text-[#8A9679]/55 sm:top-16 sm:right-8 sm:h-32 sm:w-32"
-        delay={0.3}
-      />
-      <BotanicalCornerSprig
-        className="pointer-events-none absolute bottom-4 left-2 h-20 w-20 text-[#8A9679]/50 sm:bottom-8 sm:left-8 sm:h-28 sm:w-28"
-        mirrored
-        delay={0.45}
+      {/* Ultra-delicate Islamic lattice backdrop */}
+      <div
+        aria-hidden="true"
+        className="islamic-lattice-light pointer-events-none absolute inset-0 opacity-75"
       />
 
-      {/* Main Content Grid: Mobile stacks crisp framed photo + names cleanly on white; Desktop uses editorial split */}
-      <div className="relative z-10 mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-7 md:grid-cols-12 md:gap-12">
-        {/* Framed Uncropped Couple Photograph (shows first on mobile, right column on desktop) */}
+      {/* Giant rotating architectural rosette behind portrait */}
+      <GeometricRosette
+        className="pointer-events-none absolute top-1/2 left-1/2 h-[540px] w-[540px] -translate-x-1/2 -translate-y-1/2 opacity-40 md:left-[68%] md:h-[680px] md:w-[680px] md:opacity-55"
+        strokeColor="#B59252"
+      />
+
+      {/* Subtle top warm champagne ambient glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-56"
+        style={{
+          background:
+            'radial-gradient(ellipse at 50% 0%, rgba(197,164,103,0.16) 0%, rgba(250,246,238,0) 70%)',
+        }}
+      />
+
+      {/* Main Content Grid */}
+      <div className="relative z-10 mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-8 md:grid-cols-12 md:gap-12 lg:gap-16">
+        {/* Grand Mughal Arch Portrait */}
         <motion.div
-          initial={{ opacity: 0, y: 24, scale: 0.97 }}
+          initial={{ opacity: 0, y: 26, scale: 0.97 }}
           animate={isReady ? { opacity: 1, y: 0, scale: 1 } : {}}
           transition={{
-            duration: 1.1,
-            delay: animStart + 0.15,
+            duration: 1.15,
+            delay: animStart + 0.12,
             ease: [0.22, 1, 0.36, 1],
           }}
           style={{ y: photoY }}
-          className="order-1 flex justify-center md:order-2 md:col-span-6 md:justify-end"
+          className="order-1 flex flex-col items-center md:order-2 md:col-span-6 md:items-end"
         >
-          <div className="relative w-full max-w-[260px] sm:max-w-[340px] md:max-w-[430px] lg:max-w-[460px]">
-            {/* Soft champagne radial aura behind arch */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -inset-6 rounded-full opacity-70 blur-2xl"
-              style={{
-                background:
-                  'radial-gradient(circle, rgba(215,194,152,0.28) 0%, rgba(138,150,121,0.12) 50%, rgba(255,255,255,0) 75%)',
-              }}
-            />
-            {/* Champagne hairline architectural offset arch */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-2.5 -right-2.5 bottom-2.5 left-2.5 rounded-t-[999px] rounded-b-[20px] border border-[#B6955A]/55 sm:-top-3.5 sm:-right-3.5 sm:bottom-3.5 sm:left-3.5"
-            />
-            <div className="relative aspect-[2/3] w-full overflow-hidden rounded-t-[999px] rounded-b-[20px] border border-[#B6955A]/30 bg-[#FAF7F0] p-2 shadow-[0_24px_65px_rgba(42,51,36,0.13)] sm:p-3">
-              <div className="relative h-full w-full overflow-hidden rounded-t-[999px] rounded-b-[14px]">
-                <OptimizedImage
-                  webp={WEDDING_DATA.photos.hero.webp}
-                  jpg={WEDDING_DATA.photos.hero.jpg}
-                  alt={WEDDING_DATA.photos.hero.alt}
-                  priority
-                  className="h-full w-full"
-                  imgClassName="h-full w-full object-cover object-center"
-                />
+          <div className="relative w-full max-w-[265px] sm:max-w-[330px] md:max-w-[400px] lg:max-w-[440px]">
+            {/* Arch apex finial crown */}
+            <div className="mb-1 flex justify-center">
+              <ArchFinial
+                className="h-7 w-24 sm:h-9 sm:w-32"
+                strokeColor="#B59252"
+              />
+            </div>
+
+            <div className="relative">
+              {/* Soft warm gold glow behind portrait */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-6 rounded-t-[999px] opacity-65 blur-2xl"
+                style={{
+                  background:
+                    'radial-gradient(circle, rgba(197,164,103,0.28) 0%, rgba(90,107,82,0.12) 48%, transparent 74%)',
+                }}
+              />
+              {/* Offset antique brass arch hairline */}
+              <div
+                aria-hidden="true"
+                className="arch-clip pointer-events-none absolute -top-2.5 -right-2.5 bottom-2.5 left-2.5 border border-[#C5A467]/60 sm:-top-3.5 sm:-right-3.5 sm:bottom-3.5 sm:left-3.5"
+              />
+              {/* Main portrait frame */}
+              <div className="arch-clip relative aspect-[2/3] w-full overflow-hidden border border-[#C5A467]/45 bg-[#FFFDF9] p-2 shadow-[0_26px_70px_rgba(16,27,20,0.16)] sm:p-3">
+                <div className="arch-clip relative h-full w-full overflow-hidden border border-[#1A241D]/10">
+                  <OptimizedImage
+                    webp={WEDDING_DATA.photos.hero.webp}
+                    jpg={WEDDING_DATA.photos.hero.jpg}
+                    alt={WEDDING_DATA.photos.hero.alt}
+                    priority
+                    className="h-full w-full"
+                    imgClassName="h-full w-full object-cover object-[50%_22%]"
+                  />
+                  {/* Subtle velvet edge vignette for editorial depth */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 shadow-[inset_0_0_40px_rgba(16,27,20,0.12)]"
+                  />
+                </div>
               </div>
             </div>
           </div>
@@ -86,94 +113,140 @@ export function HeroSection({ isReady }: HeroSectionProps) {
         {/* Editorial Typography Column */}
         <motion.div
           style={{ y: textY, opacity: textOpacity }}
-          className="order-2 flex flex-col items-center text-center text-[#2A3324] md:order-1 md:col-span-6 md:items-start md:text-left"
+          className="order-2 flex flex-col items-center text-center md:order-1 md:col-span-6 md:items-start md:text-left"
         >
-          <motion.p
+          {/* Arabic Bismillah Eyebrow */}
+          <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={isReady ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.85, delay: animStart, ease: [0.22, 1, 0.36, 1] }}
-            className="mb-3 text-[10px] font-medium uppercase tracking-[0.34em] text-[#5E6D50] sm:mb-4 sm:text-xs"
+            transition={{
+              duration: 0.8,
+              delay: animStart,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className="mb-3 flex flex-col items-center md:mb-4 md:items-start"
           >
-            Wedding Invitation
-          </motion.p>
+            <p
+              dir="rtl"
+              lang="ar"
+              className="font-arabic text-xl text-[#9E7C41] sm:text-2xl"
+            >
+              {WEDDING_DATA.couple.bismillahArabic}
+            </p>
+            <p className="mt-1 text-[10px] font-medium uppercase tracking-[0.34em] text-[#5A6B52] sm:text-[11px]">
+              Wedding Invitation
+            </p>
+          </motion.div>
 
+          {/* Monumental Engraved Serif + Script Couple Names */}
           <motion.h1
             initial={{ opacity: 0, y: 24 }}
             animate={isReady ? { opacity: 1, y: 0 } : {}}
             transition={{
-              duration: 1.05,
+              duration: 1.0,
               delay: animStart + 0.14,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="font-serif flex flex-col items-center leading-[0.95] font-light tracking-[0.08em] text-[#2A3324] md:items-start"
+            className="flex flex-col items-center leading-[0.95] text-[#132018] md:items-start"
           >
-            <span className="text-[2.65rem] sm:text-6xl lg:text-7xl">
+            <span className="font-display text-[2.4rem] font-normal tracking-[0.14em] sm:text-5xl lg:text-6xl xl:text-[4.25rem]">
               {WEDDING_DATA.couple.bride}
             </span>
-            <span className="font-script my-1 text-3xl text-[#B6955A] sm:my-2 sm:text-5xl lg:text-6xl">
-              &amp;
+            <span className="font-script my-1 flex items-center gap-3 text-4xl text-[#B59252] sm:my-1.5 sm:text-5xl lg:text-6xl">
+              <span className="h-[1px] w-8 bg-[#C5A467]/60 md:hidden" />
+              <span>&amp;</span>
+              <span className="h-[1px] w-8 bg-[#C5A467]/60 md:w-16" />
             </span>
-            <span className="text-[2.65rem] sm:text-6xl lg:text-7xl">
+            <span className="font-display text-[2.4rem] font-normal tracking-[0.14em] sm:text-5xl lg:text-6xl xl:text-[4.25rem]">
               {WEDDING_DATA.couple.groom}
             </span>
           </motion.h1>
 
-          {/* Hairline rule */}
-          <motion.div
-            initial={{ scaleX: 0, opacity: 0 }}
-            animate={isReady ? { scaleX: 1, opacity: 1 } : {}}
-            transition={{
-              duration: 0.9,
-              delay: animStart + 0.35,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-            className="my-4 h-[1px] w-24 origin-center bg-[#B6955A]/60 sm:my-5 md:origin-left"
-          />
-
+          {/* Poetic Tagline */}
           <motion.p
             initial={{ opacity: 0, y: 14 }}
             animate={isReady ? { opacity: 1, y: 0 } : {}}
             transition={{
-              duration: 0.9,
-              delay: animStart + 0.45,
+              duration: 0.85,
+              delay: animStart + 0.34,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="font-serif text-lg italic tracking-[0.04em] text-[#474D41] sm:text-2xl"
+            className="font-serif mt-4 text-xl italic tracking-[0.04em] text-[#435046] sm:mt-5 sm:text-2xl"
           >
             &ldquo;{WEDDING_DATA.couple.tagline}&rdquo;
           </motion.p>
 
+          {/* Two-Day Nikah & Reception Jump Strip */}
           <motion.div
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={isReady ? { opacity: 1, y: 0 } : {}}
             transition={{
-              duration: 0.85,
-              delay: animStart + 0.6,
+              duration: 0.9,
+              delay: animStart + 0.48,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="mt-4 inline-flex items-center gap-3 rounded-full border border-[#B6955A]/45 bg-[#FAF7F0] px-5 py-2 sm:mt-6"
+            className="mt-6 grid w-full max-w-md grid-cols-2 divide-x divide-[#C5A467]/40 rounded-[14px] border border-[#C5A467]/45 bg-[#FFFDF9]/90 shadow-[0_14px_38px_rgba(19,32,24,0.06)] backdrop-blur-xs sm:mt-8"
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-[#B6955A]" />
-            <span className="text-[11px] font-medium uppercase tracking-[0.26em] text-[#3A4532] sm:text-xs">
-              {WEDDING_DATA.couple.dateDisplay}
-            </span>
+            <a
+              href="#nikah"
+              className="group flex flex-col items-center px-3 py-3.5 text-center transition-colors hover:bg-[#F4EDE0]/70 sm:px-5 sm:py-4 md:items-start md:text-left"
+            >
+              <span className="text-[9px] font-semibold uppercase tracking-[0.26em] text-[#9E7C41] sm:text-[10px]">
+                Day I · Nikah
+              </span>
+              <span className="font-display mt-1 text-sm font-medium tracking-[0.08em] text-[#132018] sm:text-base">
+                {WEDDING_DATA.nikah.shortDate} 2027
+              </span>
+              <span className="mt-0.5 inline-flex items-center gap-1 text-[11px] text-[#5A6B52] group-hover:text-[#132018]">
+                <MapPin className="h-3 w-3 stroke-[1.7] text-[#B59252]" />
+                {WEDDING_DATA.nikah.shortCity}
+              </span>
+            </a>
+
+            <a
+              href="#reception"
+              className="group flex flex-col items-center px-3 py-3.5 text-center transition-colors hover:bg-[#F4EDE0]/70 sm:px-5 sm:py-4 md:items-start md:text-left"
+            >
+              <span className="text-[9px] font-semibold uppercase tracking-[0.26em] text-[#9E7C41] sm:text-[10px]">
+                Day II · Reception
+              </span>
+              <span className="font-display mt-1 text-sm font-medium tracking-[0.08em] text-[#132018] sm:text-base">
+                {WEDDING_DATA.reception.shortDate} 2027
+              </span>
+              <span className="mt-0.5 inline-flex items-center gap-1 text-[11px] text-[#5A6B52] group-hover:text-[#132018]">
+                <MapPin className="h-3 w-3 stroke-[1.7] text-[#B59252]" />
+                {WEDDING_DATA.reception.shortCity}
+              </span>
+            </a>
           </motion.div>
+
+          {/* Subtle Hijri date */}
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={isReady ? { opacity: 1 } : {}}
+            transition={{ duration: 0.75, delay: animStart + 0.62 }}
+            className="font-serif mt-3.5 text-sm italic tracking-[0.06em] text-[#667368]"
+          >
+            Nikah: {WEDDING_DATA.nikah.time} · {WEDDING_DATA.nikah.hijriDate}
+          </motion.p>
         </motion.div>
       </div>
 
       {/* Minimal Scroll Indicator */}
       <motion.a
-        href="#invitation"
+        href="#blessing"
         initial={{ opacity: 0 }}
         animate={isReady ? { opacity: 1 } : {}}
-        transition={{ duration: 1, delay: animStart + 0.85 }}
-        aria-label="Scroll down to invitation card"
-        className="absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-1 text-[#5E6D50] transition-colors hover:text-[#2A3324] sm:bottom-6"
+        transition={{ duration: 0.9, delay: animStart + 0.85 }}
+        aria-label="Scroll down to sacred verse"
+        className="absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-1 text-[#5A6B52] transition-colors hover:text-[#132018] sm:bottom-5"
       >
-        <span className="text-[10px] uppercase tracking-[0.32em]">Scroll</span>
+        <span className="text-[9px] font-medium uppercase tracking-[0.34em]">
+          Scroll
+        </span>
         <motion.span
-          animate={{ y: [0, 5, 0] }}
-          transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+          animate={{ y: [0, 4, 0] }}
+          transition={{ duration: 2.1, repeat: Infinity, ease: 'easeInOut' }}
         >
           <ChevronDown className="h-4 w-4 stroke-[1.5]" />
         </motion.span>

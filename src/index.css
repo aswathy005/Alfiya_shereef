@@ -1,29 +1,40 @@
 @import "tailwindcss";
 
 @theme {
+  --font-display: "Cinzel", "Cormorant Garamond", Georgia, serif;
   --font-serif: "Cormorant Garamond", Georgia, Cambria, serif;
   --font-script: "Great Vibes", cursive;
   --font-arabic: "Amiri", "Times New Roman", serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
 
-  --color-ivory: #FAF7F0;
-  --color-warm-white: #FFFDF8;
-  --color-linen: #F2ECE0;
-  --color-olive-deep: #2A3324;
-  --color-olive-rich: #3A4532;
-  --color-olive-muted: #5E6D50;
-  --color-olive-sage: #8A9679;
-  --color-gold: #B6955A;
-  --color-gold-light: #D7C298;
-  --color-ink: #262A22;
-  --color-ink-muted: #5A5F53;
+  /* Royal Emerald-Obsidian, Silk Ivory & Antique Brass Palette */
+  --color-emerald-night: #0E1712;
+  --color-emerald-deep: #132018;
+  --color-emerald-rich: #1D3024;
+  --color-emerald-velvet: #283E2F;
+  --color-olive-sage: #5A6B52;
+  --color-olive-mist: #8A9880;
+
+  --color-ivory: #FAF6EE;
+  --color-ivory-warm: #F4EDE0;
+  --color-parchment: #EDE4D3;
+  --color-alabaster: #FFFDF9;
+
+  --color-gold: #C5A467;
+  --color-gold-deep: #9E7C41;
+  --color-gold-light: #E2CE9F;
+  --color-gold-pale: #EFE3C5;
+
+  --color-ink: #1A241D;
+  --color-ink-soft: #435046;
+  --color-ink-muted: #667368;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #FFFFFF;
-    color: #262A22;
+    background-color: #FAF6EE;
+    color: #1A241D;
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -31,30 +42,88 @@
 
   body {
     overflow-x: hidden;
-    background-color: #FFFFFF;
+    background-color: #FAF6EE;
   }
 }
 
-/* Subtle luxury paper grain overlay */
-.paper-grain {
-  background-image: radial-gradient(rgba(94, 109, 80, 0.045) 1px, transparent 0);
-  background-size: 24px 24px;
+/* Subtle cotton-rag archival paper texture for ivory sections */
+.silk-paper {
+  background-color: #FAF6EE;
+  background-image:
+    radial-gradient(rgba(197, 164, 103, 0.08) 1px, transparent 0),
+    radial-gradient(rgba(26, 36, 29, 0.025) 1px, transparent 0);
+  background-size: 32px 32px;
+  background-position: 0 0, 16px 16px;
 }
 
-/* Custom subtle scrollbars */
+/* Subtle Islamic 8-point geometric lattice overlay (light gold on emerald night) */
+.islamic-lattice-dark {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23C5A467' stroke-opacity='0.11' stroke-width='0.75'%3E%3Cpath d='M48 8 L60 36 L88 48 L60 60 L48 88 L36 60 L8 48 L36 36 Z'/%3E%3Crect x='27' y='27' width='42' height='42'/%3E%3Crect x='27' y='27' width='42' height='42' transform='rotate(45 48 48)'/%3E%3Ccircle cx='48' cy='48' r='8'/%3E%3Cpath d='M0 0 L18 18 M96 0 L78 18 M0 96 L18 78 M96 96 L78 78'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 96px 96px;
+}
+
+/* Ultra-delicate geometric lattice overlay for warm ivory backgrounds */
+.islamic-lattice-light {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='112' viewBox='0 0 112 112'%3E%3Cg fill='none' stroke='%239E7C41' stroke-opacity='0.075' stroke-width='0.7'%3E%3Cpath d='M56 12 L68 44 L100 56 L68 68 L56 100 L44 68 L12 56 L44 44 Z'/%3E%3Crect x='33' y='33' width='46' height='46'/%3E%3Crect x='33' y='33' width='46' height='46' transform='rotate(45 56 56)'/%3E%3Ccircle cx='56' cy='56' r='7'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 112px 112px;
+}
+
+/* Gold metallic foil text sheen */
+.gold-foil-text {
+  background: linear-gradient(
+    135deg,
+    #B08D4F 0%,
+    #E2CE9F 38%,
+    #C5A467 62%,
+    #9A763B 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Mughal / pointed ogee arch silhouette clip-path helper */
+.arch-clip {
+  border-top-left-radius: 999px;
+  border-top-right-radius: 999px;
+  border-bottom-left-radius: 16px;
+  border-bottom-right-radius: 16px;
+}
+
+/* Gentle subtle horizontal scroll protection & scrollbar styling */
 ::-webkit-scrollbar {
   width: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #FAF7F0;
+  background: #101B14;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(138, 150, 121, 0.45);
+  background: rgba(197, 164, 103, 0.5);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(94, 109, 80, 0.7);
+  background: rgba(226, 206, 159, 0.8);
+}
+
+/* Seamless fade mask for the bright shoreline photo in the closing section */
+.horizon-fade-mask {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.35) 14%,
+    black 34%,
+    black 88%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.35) 14%,
+    black 34%,
+    black 88%,
+    transparent 100%
+  );
 }

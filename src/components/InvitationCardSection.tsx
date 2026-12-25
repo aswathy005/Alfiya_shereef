@@ -1,8 +1,8 @@
 import { motion } from 'framer-motion';
 import { Phone } from 'lucide-react';
-import { BotanicalCornerSprig, BotanicalDivider } from './Botanicals';
-import { ScrollReveal } from './ScrollReveal';
 import { WEDDING_DATA } from '../data/weddingData';
+import { ArabesqueDivider, ArchFinial, CornerArabesque } from './IslamicMotifs';
+import { ScrollReveal } from './ScrollReveal';
 
 export function InvitationCardSection() {
   const card = WEDDING_DATA.invitationCard;
@@ -10,114 +10,181 @@ export function InvitationCardSection() {
   return (
     <section
       id="invitation"
-      className="relative overflow-hidden bg-white px-4 py-20 sm:px-6 sm:py-28 lg:py-32"
+      className="relative overflow-hidden bg-[#F4EDE0] px-4 py-20 sm:px-8 sm:py-28 lg:py-32"
     >
-      <div className="mx-auto max-w-3xl">
-        {/* Physical-style luxury invitation card */}
+      {/* Subtle warm radial light behind card */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(circle at 50% 48%, rgba(255,253,249,0.75) 0%, rgba(244,237,224,0) 68%)',
+        }}
+      />
+
+      <div className="relative z-10 mx-auto max-w-3xl">
+        {/* Section Eyebrow */}
+        <ScrollReveal delay={0.04} y={14} className="mb-8 text-center sm:mb-10">
+          <p className="font-display text-[10px] tracking-[0.38em] text-[#9E7C41] uppercase sm:text-[11px]">
+            The Formal Invitation
+          </p>
+        </ScrollReveal>
+
+        {/* Mughal-arched Letterpress Folio Card */}
         <motion.div
           initial={{ opacity: 0, y: 36, scale: 0.98 }}
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
           viewport={{ once: true, amount: 0.14 }}
           transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-          className="relative bg-[#FFFDF8] px-6 py-14 shadow-[0_24px_70px_rgba(42,51,36,0.08)] sm:px-14 sm:py-20"
+          className="relative mx-auto max-w-[660px]"
         >
-          {/* Double thin border inspired by the supplied card */}
-          <div className="pointer-events-none absolute inset-3 border border-[#B6955A]/45 sm:inset-5" />
-          <div className="pointer-events-none absolute inset-[18px] border border-[#8A9679]/30 sm:inset-[28px]" />
+          {/* Crown finial centered over arch */}
+          <div className="mb-1.5 flex justify-center">
+            <ArchFinial className="h-8 w-28 sm:h-10 sm:w-36" strokeColor="#B59252" />
+          </div>
 
-          {/* Botanical corner sprigs matching top-right & bottom-left of the card */}
-          <BotanicalCornerSprig
-            className="pointer-events-none absolute top-2 right-2 h-24 w-24 text-[#5E6D50] sm:top-3 sm:right-3 sm:h-32 sm:w-32"
-            delay={0.2}
-          />
-          <BotanicalCornerSprig
-            className="pointer-events-none absolute bottom-2 left-2 h-24 w-24 text-[#5E6D50] sm:bottom-3 sm:left-3 sm:h-32 sm:w-32"
-            mirrored
-            delay={0.35}
-          />
+          <div className="relative overflow-hidden rounded-t-[260px] rounded-b-[16px] border border-[#C5A467]/55 bg-[#FFFDF9] px-6 pt-16 pb-14 shadow-[0_28px_80px_rgba(19,32,24,0.1)] sm:rounded-t-[330px] sm:px-14 sm:pt-24 sm:pb-16">
+            {/* Inner delicate double hairline arch frame */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-3 rounded-t-[250px] rounded-b-[12px] border border-[#C5A467]/35 sm:inset-4 sm:rounded-t-[316px]"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-[20px] rounded-t-[242px] rounded-b-[8px] border border-[#5A6B52]/18 sm:inset-[26px] sm:rounded-t-[306px]"
+            />
 
-          <div className="relative z-10 flex flex-col items-center text-center">
-            {/* Arabic Salam */}
-            <ScrollReveal delay={0.05} y={18}>
-              <p
-                dir="rtl"
-                lang="ar"
-                className="font-arabic text-2xl leading-relaxed text-[#3A4532] sm:text-3xl"
-              >
-                {card.arabicGreeting}
-              </p>
-            </ScrollReveal>
+            {/* Soft champagne paper vignette inside top arch */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 h-52"
+              style={{
+                background:
+                  'radial-gradient(ellipse at 50% 0%, rgba(197,164,103,0.11) 0%, transparent 72%)',
+              }}
+            />
 
-            {/* Bismillah translation */}
-            <ScrollReveal delay={0.14} y={18}>
-              <p className="font-serif mt-3 max-w-md text-base italic leading-relaxed text-[#5E6D50] sm:text-lg">
-                &ldquo;{card.bismillahTranslation}&rdquo;
-              </p>
-            </ScrollReveal>
+            {/* Lower corner geometric arabesque brackets */}
+            <CornerArabesque className="pointer-events-none absolute bottom-4 left-4 h-11 w-11 -scale-y-100 sm:bottom-6 sm:left-6 sm:h-14 sm:w-14" />
+            <CornerArabesque className="pointer-events-none absolute right-4 bottom-4 h-11 w-11 scale-[-1] sm:right-6 sm:bottom-6 sm:h-14 sm:w-14" />
 
-            <ScrollReveal delay={0.2} y={12} className="my-6 sm:my-7">
-              <BotanicalDivider />
-            </ScrollReveal>
-
-            {/* Bride's parents & address */}
-            <ScrollReveal delay={0.24} y={20} className="space-y-1.5 text-[#262A22]">
-              <p className="font-serif text-xl font-medium tracking-[0.02em] sm:text-2xl">
-                {card.hosts}
-              </p>
-              <p className="font-serif text-base text-[#5A5F53] sm:text-lg">
-                {card.hostsAddress}
-              </p>
-              <p className="pt-0.5 text-xs tracking-[0.14em] text-[#5E6D50] sm:text-sm">
-                <a
-                  href={`tel:${card.hostsPhone}`}
-                  className="inline-flex items-center gap-1.5 transition-colors hover:text-[#2A3324]"
+            <div className="relative z-10 flex flex-col items-center text-center">
+              {/* Arabic Salam */}
+              <ScrollReveal delay={0.08} y={16}>
+                <p
+                  dir="rtl"
+                  lang="ar"
+                  className="font-arabic text-3xl leading-relaxed text-[#1D3024] sm:text-4xl"
                 >
-                  <Phone className="h-3.5 w-3.5 stroke-[1.5]" />
-                  <span>Ph: {card.hostsPhone}</span>
+                  {card.arabicGreeting}
+                </p>
+              </ScrollReveal>
+
+              {/* Bismillah translation */}
+              <ScrollReveal delay={0.14} y={14}>
+                <p className="font-serif mt-2.5 max-w-md text-base italic leading-relaxed text-[#5A6B52] sm:text-lg">
+                  &ldquo;{card.bismillahTranslation}&rdquo;
+                </p>
+              </ScrollReveal>
+
+              <ScrollReveal delay={0.2} y={10} className="my-6 sm:my-7">
+                <ArabesqueDivider />
+              </ScrollReveal>
+
+              {/* Bride's parents & address */}
+              <ScrollReveal delay={0.24} y={18} className="space-y-1.5 text-[#1A241D]">
+                <p className="font-display text-base font-medium tracking-[0.06em] sm:text-lg">
+                  {card.hosts}
+                </p>
+                <p className="font-serif text-base text-[#435046] sm:text-lg">
+                  {card.hostsAddress}
+                </p>
+                <p className="pt-1 text-xs tracking-[0.16em] text-[#5A6B52]">
+                  <a
+                    href={`tel:${card.hostsPhone}`}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#C5A467]/40 bg-[#FAF6EE] px-3.5 py-1 transition-colors hover:border-[#C5A467] hover:text-[#132018]"
+                  >
+                    <Phone className="h-3 w-3 stroke-[1.7] text-[#B59252]" />
+                    <span>Ph: {card.hostsPhone}</span>
+                  </a>
+                </p>
+              </ScrollReveal>
+
+              {/* Formal invitation wording */}
+              <ScrollReveal delay={0.3} y={18}>
+                <p className="font-serif mt-7 max-w-md text-base italic leading-relaxed text-[#435046] sm:mt-8 sm:text-xl">
+                  {card.inviteLine}
+                </p>
+              </ScrollReveal>
+
+              {/* Couple Names */}
+              <ScrollReveal
+                delay={0.36}
+                y={22}
+                className="my-7 flex flex-col items-center sm:my-9"
+              >
+                <h2 className="font-display text-4xl font-normal tracking-[0.14em] text-[#132018] sm:text-5xl">
+                  {card.brideName}
+                </h2>
+                <span className="my-2 flex items-center gap-3">
+                  <span className="h-[1px] w-10 bg-[#C5A467]/55" />
+                  <span className="font-script text-3xl text-[#B59252] sm:text-4xl">
+                    {card.connector}
+                  </span>
+                  <span className="h-[1px] w-10 bg-[#C5A467]/55" />
+                </span>
+                <h2 className="font-display text-4xl font-normal tracking-[0.14em] text-[#132018] sm:text-5xl">
+                  {card.groomName}
+                </h2>
+              </ScrollReveal>
+
+              {/* Groom's parents & address */}
+              <ScrollReveal delay={0.42} y={18} className="space-y-1.5 text-[#1A241D]">
+                <p className="font-serif text-lg font-medium tracking-[0.02em] sm:text-xl">
+                  {card.groomParents}
+                </p>
+                <p className="font-serif text-base text-[#435046] sm:text-lg">
+                  {card.groomAddress}
+                </p>
+              </ScrollReveal>
+
+              {/* Quick two-day reminder links inside card */}
+              <ScrollReveal
+                delay={0.46}
+                y={14}
+                className="mt-8 grid w-full max-w-md grid-cols-2 divide-x divide-[#C5A467]/35 border-y border-[#C5A467]/35 py-3.5"
+              >
+                <a
+                  href="#nikah"
+                  className="flex flex-col items-center px-2 transition-colors hover:text-[#9E7C41]"
+                >
+                  <span className="text-[9px] font-semibold uppercase tracking-[0.26em] text-[#9E7C41]">
+                    Nikah
+                  </span>
+                  <span className="font-serif mt-0.5 text-sm font-medium text-[#132018] sm:text-base">
+                    17 Jan · 11:00 AM
+                  </span>
                 </a>
-              </p>
-            </ScrollReveal>
+                <a
+                  href="#reception"
+                  className="flex flex-col items-center px-2 transition-colors hover:text-[#9E7C41]"
+                >
+                  <span className="text-[9px] font-semibold uppercase tracking-[0.26em] text-[#9E7C41]">
+                    Reception
+                  </span>
+                  <span className="font-serif mt-0.5 text-sm font-medium text-[#132018] sm:text-base">
+                    18 Jan · Palakkad
+                  </span>
+                </a>
+              </ScrollReveal>
 
-            {/* Cordial invitation wording */}
-            <ScrollReveal delay={0.3} y={20}>
-              <p className="font-serif mt-7 max-w-lg text-base italic leading-relaxed text-[#474D41] sm:mt-8 sm:text-xl">
-                {card.inviteLine}
-              </p>
-            </ScrollReveal>
-
-            {/* Couple names */}
-            <ScrollReveal delay={0.36} y={24} className="my-7 flex flex-col items-center sm:my-9">
-              <h2 className="font-serif text-4xl font-normal tracking-[0.12em] text-[#2A3324] sm:text-6xl">
-                {card.brideName}
-              </h2>
-              <span className="font-script my-2 text-3xl text-[#B6955A] sm:my-2.5 sm:text-4xl">
-                {card.connector}
-              </span>
-              <h2 className="font-serif text-4xl font-normal tracking-[0.12em] text-[#2A3324] sm:text-6xl">
-                {card.groomName}
-              </h2>
-            </ScrollReveal>
-
-            {/* Groom's parents & address */}
-            <ScrollReveal delay={0.42} y={20} className="space-y-1.5 text-[#262A22]">
-              <p className="font-serif text-lg font-medium tracking-[0.02em] sm:text-xl">
-                {card.groomParents}
-              </p>
-              <p className="font-serif text-base text-[#5A5F53] sm:text-lg">
-                {card.groomAddress}
-              </p>
-            </ScrollReveal>
-
-            {/* Hairline footer with Best Wishes from the supplied card */}
-            <ScrollReveal
-              delay={0.48}
-              y={16}
-              className="mt-9 w-full max-w-md border-t border-dashed border-[#B6955A]/45 pt-5"
-            >
-              <p className="font-serif text-sm italic tracking-[0.03em] text-[#5E6D50] sm:text-base">
-                {card.bestWishes}
-              </p>
-            </ScrollReveal>
+              {/* Best Wishes from family */}
+              <ScrollReveal delay={0.5} y={14} className="mt-7 max-w-md">
+                <p className="font-serif text-sm italic tracking-[0.03em] text-[#5A6B52] sm:text-base">
+                  {card.bestWishes}
+                </p>
+              </ScrollReveal>
+            </div>
           </div>
         </motion.div>
       </div>

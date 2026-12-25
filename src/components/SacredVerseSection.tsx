@@ -1,67 +1,78 @@
-import { motion } from 'framer-motion';
-import { BotanicalCornerSprig, BotanicalDivider } from './Botanicals';
+import { WEDDING_DATA } from '../data/weddingData';
+import { ArabesqueDivider, ArchBandSeparator } from './IslamicMotifs';
 import { ScrollReveal } from './ScrollReveal';
 
 export function SacredVerseSection() {
+  const verse = WEDDING_DATA.sacredVerse;
+
   return (
     <section
+      id="blessing"
       aria-label="Sacred Quranic Verse"
-      className="relative overflow-hidden bg-white px-5 py-12 sm:px-8 sm:py-16"
+      className="relative overflow-hidden bg-[#132018]"
     >
-      <div className="mx-auto max-w-3xl">
-        <motion.div
-          initial={{ opacity: 0, y: 30, scale: 0.98 }}
-          whileInView={{ opacity: 1, y: 0, scale: 1 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
-          className="relative overflow-hidden rounded-[20px] border border-[#B6955A]/35 bg-[#FAF7F0]/80 px-6 py-12 text-center shadow-[0_18px_50px_rgba(42,51,36,0.05)] sm:px-14 sm:py-16"
-        >
-          {/* Soft sage & champagne botanical mist inside card */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0"
-            style={{
-              background:
-                'radial-gradient(circle at 50% 50%, rgba(138, 150, 121, 0.12) 0%, rgba(215, 194, 152, 0.08) 48%, rgba(250, 247, 240, 0) 75%)',
-            }}
-          />
+      {/* Top pointed-arch transition from Hero ivory (#FAF6EE) */}
+      <div className="bg-[#FAF6EE]">
+        <ArchBandSeparator direction="down" darkColor="#132018" />
+      </div>
 
-          <BotanicalCornerSprig
-            className="pointer-events-none absolute top-2 right-2 h-20 w-20 text-[#8A9679]/70 sm:top-3 sm:right-3 sm:h-24 sm:w-24"
-            delay={0.15}
-          />
-          <BotanicalCornerSprig
-            className="pointer-events-none absolute bottom-2 left-2 h-20 w-20 text-[#8A9679]/70 sm:bottom-3 sm:left-3 sm:h-24 sm:w-24"
-            mirrored
-            delay={0.25}
-          />
+      {/* Main full-bleed emerald sanctuary band */}
+      <div className="relative overflow-hidden bg-[#132018] px-5 py-20 text-center text-[#FAF6EE] sm:px-10 sm:py-28">
+        <div
+          aria-hidden="true"
+          className="islamic-lattice-dark pointer-events-none absolute inset-0 opacity-75"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(ellipse at 50% 50%, rgba(40,62,47,0.65) 0%, rgba(19,32,24,0.85) 60%, rgba(14,23,18,0.96) 100%)',
+          }}
+        />
 
-          <div className="relative z-10 flex flex-col items-center">
-            <ScrollReveal delay={0.05} y={14}>
-              <p className="text-[10px] font-medium uppercase tracking-[0.34em] text-[#5E6D50] sm:text-[11px]">
-                Sacred Verse
+        {/* Delicate horizontal brass framing lines */}
+        <div className="relative z-10 mx-auto max-w-4xl border-y border-[#C5A467]/30 py-12 sm:py-16">
+          <div className="mx-auto flex max-w-3xl flex-col items-center px-3">
+            <ScrollReveal delay={0.06} y={14}>
+              <p className="font-display text-[10px] font-normal uppercase tracking-[0.38em] text-[#E2CE9F] sm:text-[11px]">
+                Sacred Blessing
               </p>
             </ScrollReveal>
 
-            <ScrollReveal delay={0.15} y={20}>
-              <blockquote className="font-serif mt-5 max-w-xl text-xl italic leading-relaxed text-[#2A3324] sm:text-2xl">
-                &ldquo;And of His signs is that He created for you from yourselves
-                mates that you may find tranquility in them; and He placed
-                between you affection and mercy.&rdquo;
+            {/* Arabic Quranic Verse (Surah Ar-Rum 30:21) */}
+            <ScrollReveal delay={0.14} y={20}>
+              <p
+                dir="rtl"
+                lang="ar"
+                className="font-arabic mt-6 text-[1.65rem] leading-[2.05] text-[#F5ECD9] sm:text-3xl sm:leading-[2.1] md:text-[2.15rem]"
+              >
+                {verse.arabic}
+              </p>
+            </ScrollReveal>
+
+            <ScrollReveal delay={0.24} y={12} className="my-6 sm:my-7">
+              <ArabesqueDivider light crescent />
+            </ScrollReveal>
+
+            <ScrollReveal delay={0.3} y={18}>
+              <blockquote className="font-serif max-w-2xl text-xl italic leading-relaxed text-[#E7DFCD] sm:text-2xl">
+                &ldquo;{verse.translation}&rdquo;
               </blockquote>
             </ScrollReveal>
 
-            <ScrollReveal delay={0.25} y={12} className="my-5">
-              <BotanicalDivider />
-            </ScrollReveal>
-
-            <ScrollReveal delay={0.3} y={12}>
-              <cite className="not-italic text-[11px] font-medium uppercase tracking-[0.3em] text-[#5E6D50]">
-                Surah Ar-Rum · 30:21
+            <ScrollReveal delay={0.38} y={12}>
+              <cite className="mt-5 block not-italic text-[11px] font-medium uppercase tracking-[0.32em] text-[#C5A467]">
+                {verse.reference}
               </cite>
             </ScrollReveal>
           </div>
-        </motion.div>
+        </div>
+      </div>
+
+      {/* Bottom pointed-arch transition into parchment invitation card (#F4EDE0) */}
+      <div className="bg-[#F4EDE0]">
+        <ArchBandSeparator direction="up" darkColor="#132018" />
       </div>
     </section>
   );

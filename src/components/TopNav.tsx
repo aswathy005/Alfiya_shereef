@@ -6,7 +6,6 @@ const NAV_LINKS = [
   { href: '#nikah', label: 'Nikah' },
   { href: '#reception', label: 'Reception' },
   { href: '#gallery', label: 'Gallery' },
-  { href: '#wishes', label: 'Wishes' },
 ];
 
 export function TopNav({ visible }: { visible: boolean }) {
@@ -58,12 +57,12 @@ export function TopNav({ visible }: { visible: boolean }) {
           A <span className="font-script text-xl tracking-normal text-[#B59252]">&amp;</span> S
         </a>
 
-        <ul className="flex items-center gap-2.5 sm:gap-7">
+        <ul className="flex items-center gap-3.5 sm:gap-7">
           {NAV_LINKS.map((link) => (
             <li key={link.href}>
               <a
                 href={link.href}
-                className="text-[9.5px] font-medium uppercase tracking-[0.12em] text-[#435046] transition-colors hover:text-[#132018] sm:text-[11px] sm:tracking-[0.22em]"
+                className="text-[10px] font-medium uppercase tracking-[0.18em] text-[#435046] transition-colors hover:text-[#132018] sm:text-[11px] sm:tracking-[0.22em]"
               >
                 {link.label}
               </a>

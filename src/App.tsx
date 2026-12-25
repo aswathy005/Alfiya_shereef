@@ -11,7 +11,6 @@ import { NikahSection } from './components/NikahSection';
 import { StoryBannerSection } from './components/StoryBannerSection';
 import { ReceptionSection } from './components/ReceptionSection';
 import { GallerySection } from './components/GallerySection';
-import { WishesSection } from './components/WishesSection';
 import { ClosingSection } from './components/ClosingSection';
 import { MusicPlayer } from './components/MusicPlayer';
 
@@ -223,7 +222,6 @@ export function App() {
           <StoryBannerSection />
           <ReceptionSection hideTopArch />
           <GallerySection />
-          <WishesSection />
         </main>
 
         <ClosingSection onReplay={handleReplayInvitation} />

@@ -38,7 +38,7 @@ export function ClosingSection({ onReplay }: { onReplay?: () => void }) {
   return (
     <footer
       id="closing"
-      className="silk-paper relative overflow-hidden pt-16 pb-0 sm:pt-24"
+      className="silk-paper relative overflow-hidden border-t border-[#C5A467]/30 pt-20 pb-0 sm:pt-28"
     >
       <div className="relative z-10 mx-auto max-w-4xl px-5 text-center sm:px-8">
         {/* Sunnah Wedding Dua */}

@@ -1,6 +1,5 @@
-import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUp, Check, RotateCcw, Share2 } from 'lucide-react';
+import { ArrowUp, RotateCcw } from 'lucide-react';
 import { WEDDING_DATA } from '../data/weddingData';
 import { ArabesqueDivider } from './IslamicMotifs';
 import { OptimizedImage } from './OptimizedImage';
@@ -9,30 +8,9 @@ import { ScrollReveal } from './ScrollReveal';
 export function ClosingSection({ onReplay }: { onReplay?: () => void }) {
   const closing = WEDDING_DATA.closing;
   const photo = WEDDING_DATA.photos.closing;
-  const [shared, setShared] = useState(false);
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  const handleShare = async () => {
-    const shareData = {
-      title: 'Alfiya & Shereef — Nikah & Reception',
-      text: 'You are cordially invited to the Nikah (17 Jan 2027, Thrissur) and Wedding Reception (18 Jan 2027, Palakkad) of Alfiya & Shereef.',
-      url: window.location.href,
-    };
-
-    try {
-      if (navigator.share) {
-        await navigator.share(shareData);
-      } else {
-        await navigator.clipboard.writeText(window.location.href);
-        setShared(true);
-        window.setTimeout(() => setShared(false), 2400);
-      }
-    } catch {
-      // User dismissed share dialog or clipboard blocked
-    }
   };
 
   return (
@@ -88,24 +66,6 @@ export function ClosingSection({ onReplay }: { onReplay?: () => void }) {
           y={14}
           className="mt-9 flex flex-wrap items-center justify-center gap-3"
         >
-          <button
-            type="button"
-            onClick={handleShare}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#132018] bg-[#132018] px-6 py-2.5 text-[10px] font-medium uppercase tracking-[0.22em] text-[#FAF6EE] shadow-[0_10px_26px_rgba(19,32,24,0.16)] transition-colors hover:bg-[#1D3024] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C5A467] sm:text-[11px]"
-          >
-            {shared ? (
-              <>
-                <Check className="h-3.5 w-3.5 stroke-[2] text-[#E2CE9F]" />
-                <span>Link Copied</span>
-              </>
-            ) : (
-              <>
-                <Share2 className="h-3.5 w-3.5 stroke-[1.7] text-[#E2CE9F]" />
-                <span>Share Invitation</span>
-              </>
-            )}
-          </button>
-
           <button
             type="button"
             onClick={scrollToTop}

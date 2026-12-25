@@ -16,9 +16,9 @@ import { MusicPlayer } from './components/MusicPlayer';
 
 const AUDIO_SRC = '/audio/invitation-song.m4a';
 const TARGET_VOLUME = 0.72;
-const MAX_PLAY_SECONDS = 35;
-const FADE_IN_SECONDS = 0.6;
-const FADE_OUT_SECONDS = 1.6;
+const MAX_PLAY_SECONDS = 40;
+const FADE_IN_SECONDS = 0.8;
+const FADE_OUT_SECONDS = 3.5;
 
 export function App() {
   const [isOpened, setIsOpened] = useState(false);
@@ -27,6 +27,8 @@ export function App() {
   const [progress, setProgress] = useState(0);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const progressTimerRef = useRef<number | null>(null);
+  const elapsedRef = useRef(0);
+  const lastTickRef = useRef<number | null>(null);
   const wasPlayingBeforeHideRef = useRef(false);
 
   const stopTimer = useCallback(() => {
@@ -34,6 +36,7 @@ export function App() {
       window.clearInterval(progressTimerRef.current);
       progressTimerRef.current = null;
     }
+    lastTickRef.current = null;
   }, []);
 
   const finishPlayback = useCallback(() => {
@@ -44,6 +47,7 @@ export function App() {
       audio.currentTime = 0;
       audio.volume = TARGET_VOLUME;
     }
+    elapsedRef.current = MAX_PLAY_SECONDS;
     setIsPlaying(false);
     setIsFinished(true);
     setProgress(1);
@@ -51,49 +55,56 @@ export function App() {
 
   const startMonitor = useCallback(() => {
     stopTimer();
+    lastTickRef.current = performance.now();
     progressTimerRef.current = window.setInterval(() => {
       const audio = audioRef.current;
       if (!audio || audio.paused) return;
 
-      const t = audio.currentTime;
-      const trackDuration =
-        Number.isFinite(audio.duration) && audio.duration > 0
-          ? Math.min(MAX_PLAY_SECONDS, audio.duration)
-          : MAX_PLAY_SECONDS;
+      const now = performance.now();
+      const prev = lastTickRef.current ?? now;
+      lastTickRef.current = now;
+      elapsedRef.current = Math.min(
+        MAX_PLAY_SECONDS,
+        elapsedRef.current + (now - prev) / 1000
+      );
 
-      setProgress(Math.min(1, t / trackDuration));
+      const t = elapsedRef.current;
+      setProgress(Math.min(1, t / MAX_PLAY_SECONDS));
 
-      // Smooth fade-in and graceful fade-out at the end of the clip
+      // Smooth fade-in, gentle loop seam softening, and 3.5s fade-out ending at 40s
+      let vol = TARGET_VOLUME;
       if (t < FADE_IN_SECONDS) {
-        const factor = Math.max(0.08, t / FADE_IN_SECONDS);
-        audio.volume = TARGET_VOLUME * factor;
-      } else if (t >= trackDuration - FADE_OUT_SECONDS) {
-        const remaining = Math.max(0, trackDuration - t);
-        audio.volume = TARGET_VOLUME * (remaining / FADE_OUT_SECONDS);
-      } else {
-        audio.volume = TARGET_VOLUME;
+        vol = TARGET_VOLUME * Math.max(0.08, t / FADE_IN_SECONDS);
+      } else if (t >= MAX_PLAY_SECONDS - FADE_OUT_SECONDS) {
+        const remaining = Math.max(0, MAX_PLAY_SECONDS - t);
+        vol = TARGET_VOLUME * (remaining / FADE_OUT_SECONDS);
+      } else if (
+        Number.isFinite(audio.duration) &&
+        audio.duration > 1 &&
+        audio.currentTime > audio.duration - 0.35
+      ) {
+        const seamRem = Math.max(0, audio.duration - audio.currentTime);
+        vol = TARGET_VOLUME * Math.max(0.45, seamRem / 0.35);
       }
+      audio.volume = vol;
 
-      if (t >= trackDuration) {
+      if (t >= MAX_PLAY_SECONDS) {
         finishPlayback();
       }
     }, 100);
   }, [finishPlayback, stopTimer]);
 
-  const playFromTime = useCallback(
-    (startAtSeconds?: number) => {
+  const playMusic = useCallback(
+    (resetToStart: boolean) => {
       const audio = audioRef.current;
       if (!audio) return;
 
       stopTimer();
-      if (typeof startAtSeconds === 'number') {
-        audio.currentTime = startAtSeconds;
-        const trackDuration =
-          Number.isFinite(audio.duration) && audio.duration > 0
-            ? Math.min(MAX_PLAY_SECONDS, audio.duration)
-            : MAX_PLAY_SECONDS;
-        setProgress(Math.min(1, startAtSeconds / trackDuration));
-        audio.volume = startAtSeconds < 0.2 ? 0.08 : TARGET_VOLUME;
+      if (resetToStart) {
+        audio.currentTime = 0;
+        elapsedRef.current = 0;
+        setProgress(0);
+        audio.volume = 0.08;
       }
 
       setIsFinished(false);
@@ -122,15 +133,15 @@ export function App() {
       audio.pause();
       setIsPlaying(false);
     } else if (isFinished) {
-      playFromTime(0);
+      playMusic(true);
     } else {
-      playFromTime(audio.currentTime);
+      playMusic(false);
     }
-  }, [isFinished, isPlaying, playFromTime, stopTimer]);
+  }, [isFinished, isPlaying, playMusic, stopTimer]);
 
   const replayMusic = useCallback(() => {
-    playFromTime(0);
-  }, [playFromTime]);
+    playMusic(true);
+  }, [playMusic]);
 
   // Pause respectfully when switching tabs / leaving browser on mobile
   useEffect(() => {
@@ -152,7 +163,7 @@ export function App() {
         !isFinished
       ) {
         wasPlayingBeforeHideRef.current = false;
-        playFromTime(audio.currentTime);
+        playMusic(false);
       }
     };
 
@@ -161,7 +172,7 @@ export function App() {
       document.removeEventListener('visibilitychange', handleVisibility);
       stopTimer();
     };
-  }, [isFinished, isOpened, playFromTime, stopTimer]);
+  }, [isFinished, isOpened, playMusic, stopTimer]);
 
   // Lock background scroll while the opening invitation gate is visible
   useEffect(() => {
@@ -179,7 +190,7 @@ export function App() {
   const handleOpenInvitation = () => {
     setIsOpened(true);
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
-    playFromTime(0);
+    playMusic(true);
   };
 
   const handleReplayInvitation = () => {
@@ -189,6 +200,7 @@ export function App() {
       audioRef.current.pause();
       audioRef.current.currentTime = 0;
     }
+    elapsedRef.current = 0;
     setIsPlaying(false);
     setIsFinished(false);
     setProgress(0);
@@ -201,8 +213,8 @@ export function App() {
         <audio
           ref={audioRef}
           src={AUDIO_SRC}
+          loop
           preload="auto"
-          onEnded={finishPlayback}
           aria-hidden="true"
         />
 

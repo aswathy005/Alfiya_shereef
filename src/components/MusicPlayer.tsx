@@ -64,7 +64,7 @@ export function MusicPlayer({
               isPlaying ? 'Pause background music' : 'Play background music'
             }
             aria-pressed={isPlaying}
-            title={isPlaying ? 'Pause song' : 'Play song'}
+            title={isPlaying ? 'Pause song (40s)' : 'Play song (40s)'}
             className="relative flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-[#C5A467]/45 bg-[#101B14]/92 text-[#E2CE9F] shadow-[0_10px_28px_rgba(14,23,18,0.3)] backdrop-blur-md transition-colors hover:border-[#E2CE9F]/80 hover:bg-[#1D3024] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C5A467]"
           >
             {/* Circular 35-second playback progress ring */}
